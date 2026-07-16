@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "C3DTechRibbon": {
+      "commandName": "Project"
+    },
+    "Civil 3D": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\AutoCAD 2026\\acad.exe",
+      "commandLineArgs": "/p \"<<C3D_Metric>>\" /product \"C3D\" /language \"en-US\""
+    }
+  }
+}
