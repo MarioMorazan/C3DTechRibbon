@@ -20,3 +20,8 @@ C:\Users\ingmo\source\repos\C3DTechRibbon\C3DTechRibbon\obj\Debug\C3DTechRibbon.
 C:\Users\ingmo\source\repos\C3DTechRibbon\C3DTechRibbon\obj\Debug\refint\C3DTechRibbon.dll
 C:\Users\ingmo\source\repos\C3DTechRibbon\C3DTechRibbon\obj\Debug\C3DTechRibbon.pdb
 C:\Users\ingmo\source\repos\C3DTechRibbon\C3DTechRibbon\obj\Debug\ref\C3DTechRibbon.dll
+C:\Users\ingmo\source\repos\C3DTechRibbon\C3DTechRibbon\obj\Debug\Views\Managers\LayerManagerControl.baml
+C:\Users\ingmo\source\repos\C3DTechRibbon\C3DTechRibbon\obj\Debug\Views\Managers\LayerManagerControl.g.cs
+C:\Users\ingmo\source\repos\C3DTechRibbon\C3DTechRibbon\obj\Debug\C3DTechRibbon.sourcelink.json
+C:\Users\ingmo\source\repos\C3DTechRibbon\C3DTechRibbon\obj\Debug\Views\Managers\BLANK.g.cs
+C:\Users\ingmo\source\repos\C3DTechRibbon\C3DTechRibbon\obj\Debug\Views\Managers\BLANK.baml

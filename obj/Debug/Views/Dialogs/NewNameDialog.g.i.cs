@@ -84,7 +84,7 @@ namespace C3DTechRibbon.Views.Dialogs {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/C3DTechRibbon;component/views/dialogs/newnamedialog.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/C3DTechRibbon;V1.0.0.0;component/views/dialogs/newnamedialog.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\Dialogs\NewNameDialog.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

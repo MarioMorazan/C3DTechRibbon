@@ -1,0 +1,292 @@
+﻿<UserControl x:Class="C3DTechRibbon.Views.Managers.LayerManagerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600"
+             d:DesignWidth="900">
+
+    <Grid Background="#f3f3f3">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TITLE -->
+        <Border Background="#e0e0e0" Padding="12" Grid.Row="0">
+            <TextBlock Text="Layer Manager"
+                       FontSize="18"
+                       FontWeight="Bold"/>
+        </Border>
+
+        <!-- ACTION BUTTONS -->
+        <Border Background="#e0e0e0" Padding="8" Grid.Row="1">
+            <StackPanel Orientation="Horizontal">
+
+                <Button x:Name="NewLayerButton"
+                        Content="New Layer"
+                        Margin="0,0,10,0"
+                        Padding="10,4"/>
+
+                <Button x:Name="NewLayerFromTemplateButton"
+                        Content="New Layer (Template)"
+                        Margin="0,0,10,0"
+                        Padding="10,4"/>
+
+                <!-- SPLIT BUTTON: RENAME -->
+                <Grid Margin="0,0,10,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="25"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="RenameMainButton"
+                            Content="Rename"
+                            Padding="10,4"/>
+
+                    <ToggleButton x:Name="RenameDropButton"
+                                  Grid.Column="1"
+                                  Content="▼"
+                                  Width="25"/>
+
+                    <Popup x:Name="RenamePopup"
+                           Placement="Bottom"
+                           StaysOpen="False"
+                           IsOpen="{Binding IsChecked, ElementName=RenameDropButton}">
+                        <Border Background="White" BorderBrush="#888" BorderThickness="1">
+                            <StackPanel>
+                                <Button x:Name="RenameSelectedButton"
+                                        Content="Rename Selected"
+                                        Padding="8,4"
+                                        Background="White"
+                                        BorderThickness="0"/>
+                                <Button x:Name="RenameBulkButton"
+                                        Content="Bulk Rename"
+                                        Padding="8,4"
+                                        Background="White"
+                                        BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+
+                <Button x:Name="MergeButton"
+                        Content="Merge"
+                        Margin="0,0,10,0"
+                        Padding="10,4"/>
+
+                <Button x:Name="DeleteButton"
+                        Content="Delete"
+                        Margin="0,0,10,0"
+                        Padding="10,4"/>
+
+                <Button x:Name="PurgeButton"
+                        Content="Purge"
+                        Margin="0,0,10,0"
+                        Padding="10,4"/>
+
+            </StackPanel>
+        </Border>
+
+        <!-- MAIN -->
+        <Grid Grid.Row="2" Margin="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftPanelColumn" Width="250"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- COLLAPSE BUTTON -->
+            <Button x:Name="CollapseLeftPanelButton"
+                    Content="◀"
+                    Width="22"
+                    Height="22"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="0,0,0,5"
+                    Grid.Column="0"
+                    Click="CollapseLeftPanelButton_Click"/>
+
+            <!-- LEFT PANEL -->
+            <Border x:Name="LeftPanel"
+                    Grid.Column="0"
+                    Background="White"
+                    Padding="10"
+                    BorderBrush="#ccc"
+                    BorderThickness="1">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- GROUPS TITLE -->
+                    <TextBlock Text="Groups"
+                               FontWeight="Bold"
+                               Margin="0,0,0,5"
+                               Grid.Row="0"/>
+
+                    <!-- TREEVIEW -->
+                    <TreeView x:Name="LayerGroupsTree"
+                              Grid.Row="1"
+                              Margin="0,0,0,10"
+                              VerticalAlignment="Stretch"
+                              BorderThickness="0">
+
+                        <TreeView.ItemContainerStyle>
+                            <Style TargetType="TreeViewItem">
+                                <Setter Property="ContextMenu">
+                                    <Setter.Value>
+                                        <ContextMenu>
+                                            <MenuItem Header="Add Group" />
+                                            <MenuItem Header="Edit Group" />
+                                            <MenuItem Header="Delete Group"/>
+                                        </ContextMenu>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </TreeView.ItemContainerStyle>
+
+                        <TreeView.ItemTemplate>
+                            <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                <TextBlock Text="{Binding Name}"/>
+                            </HierarchicalDataTemplate>
+                        </TreeView.ItemTemplate>
+
+                    </TreeView>
+
+                    <Button x:Name="AddGroupButton"
+                            Content="Add Group"
+                            Padding="10,4"
+                            Grid.Row="2"/>
+                </Grid>
+
+            </Border>
+
+            <!-- GRID SPLITTER -->
+            <GridSplitter Grid.Column="1"
+                          Width="5"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          Background="#ddd"
+                          ResizeBehavior="PreviousAndNext"
+                          ShowsPreview="True"/>
+
+            <!-- RIGHT SIDE -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- SEARCH BOX -->
+                <TextBox x:Name="SearchBox"
+                         Grid.Row="0"
+                         Margin="0,0,0,8"
+                         HorizontalAlignment="Right"
+                         Width="200"
+                         Padding="4"
+                         BorderBrush="#ccc"
+                         BorderThickness="1">
+                    <TextBox.Style>
+                        <Style TargetType="TextBox">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="TextBox">
+                                        <Grid>
+                                            <ScrollViewer x:Name="PART_ContentHost"/>
+                                            <TextBlock Text="Search layers..."
+                                                       Foreground="#888"
+                                                       Margin="4,0,0,0"
+                                                       IsHitTestVisible="False"/>
+
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </TextBox.Style>
+                </TextBox>
+
+                <!-- CENTER PANEL -->
+                <DataGrid x:Name="LayerGrid"
+                          Grid.Row="1"
+                          AutoGenerateColumns="False"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          CanUserResizeRows="False"
+                          HeadersVisibility="Column"
+                          Margin="10,0,0,0">
+
+                    <!-- CONTEXT MENU FOR LAYERS -->
+                    <DataGrid.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="Add Layer" x:Name="CtxAddLayer"/>
+                            <MenuItem Header="Copy Layer" x:Name="CtxCopyLayer"/>
+                            <MenuItem Header="Delete Layer" x:Name="CtxDeleteLayer"/>
+                            <MenuItem Header="Select Layer Objects" x:Name="CtxSelectLayer"/>
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+
+                    <!-- FLAT HEADER STYLE -->
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#e0e0e0"/>
+                            <Setter Property="BorderBrush" Value="#e0e0e0"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="4"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <!-- FLAT ROW STYLE -->
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Padding" Value="2"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DataGridCell">
+                                        <Button Background="Transparent"
+                                                BorderThickness="0"
+                                                Padding="2"
+                                                HorizontalContentAlignment="Left"
+                                                VerticalContentAlignment="Center">
+                                            <ContentPresenter/>
+                                        </Button>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </DataGrid.CellStyle>
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="180"/>
+                        <DataGridCheckBoxColumn Header="Frz" Binding="{Binding IsFrozen}" Width="45"/>
+                        <DataGridCheckBoxColumn Header="Lock" Binding="{Binding IsLocked}" Width="45"/>
+                        <DataGridCheckBoxColumn Header="On" Binding="{Binding IsOn}" Width="45"/>
+                        <DataGridTextColumn Header="Color" Binding="{Binding Color}" Width="70"/>
+                        <DataGridTextColumn Header="Linetype" Binding="{Binding Linetype}" Width="110"/>
+                        <DataGridTextColumn Header="Lineweight" Binding="{Binding Lineweight}" Width="110"/>
+                        <DataGridTextColumn Header="Transp" Binding="{Binding Transparency}" Width="70"/>
+                        <DataGridCheckBoxColumn Header="Plot" Binding="{Binding Plot}" Width="55"/>
+                        <DataGridCheckBoxColumn Header="VP Frz" Binding="{Binding ViewportFrozen}" Width="65"/>
+                        <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="200"/>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+</UserControl>

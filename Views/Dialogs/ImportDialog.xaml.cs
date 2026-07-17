@@ -14,6 +14,12 @@ using System.Windows.Controls;
 
 namespace C3DTechRibbon.Views.Dialogs
 {
+
+	//Todo: Fix Graphics and icons.
+	//Todo: Check the import validation for issues with different formats and delimiters. Found one with space and comma delimiters already.
+	//Todo: Copy Layer instead of brand new layer. If the layer exists, use it. If not, create it. Same for Point Group.
+	//Todo: Cheack if its possible to do a point group to layer mapping so point groups have their own layer. This would be a nice feature to have.
+	//Todo: Refactor the Method PopulateData by adding services to interact with the database and civil document. This will make the code more modular and easier to maintain.
 	public partial class ImportDialog : Window
 	{
 		// Bind the list directly to the updated SurveyPointFile model

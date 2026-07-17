@@ -35,7 +35,27 @@ namespace C3DTechRibbon.Views
 				Source = pointPanelSource,
 				UID= "f3be645e-0d63-4f3d-bd9e-21e81a4034ee"
 			};
-			
+
+			#endregion
+
+
+
+
+			#region Layers
+
+			C3D.RibbonPanelSource layersPanelSource = new C3D.RibbonPanelSource()
+			{
+				Title = "Layer Utilities"
+			};
+
+			ControlsService.AddControls(layersPanelSource, new LayerControlCollection());
+
+
+			RibbonPanel layersPanel = new RibbonPanel()
+			{
+				Source = layersPanelSource,
+				UID = "b66c1218-776b-493c-b9a7-4ccc08468a9a"
+			};
 
 
 			#endregion
@@ -46,7 +66,7 @@ namespace C3DTechRibbon.Views
 			#region Add Panels to Tab
 
 			this.Panels.Add(pointPanel);
-
+			this.Panels.Add(layersPanel);
 
 
 

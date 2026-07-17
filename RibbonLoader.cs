@@ -5,6 +5,8 @@ using AD=Autodesk.Windows;
 using C3DTechRibbon.Views;
 using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.Windows;
+using Autodesk.AutoCAD.GraphicsInterface;
+using C3DTechRibbon.GeneralServices;
 
 // Tells Civil 3D to instantiate this class automatically on startup
 [assembly: RT.ExtensionApplication(typeof(C3DTechRibbbon.RibbonLoader))]
@@ -24,6 +26,7 @@ namespace C3DTechRibbbon
 				}
 				else
 				{
+					PM_Mapper.RegisterMappings();
 					var tab=InitializeCustomRibbonTabs.InitializeRibbon(AD.ComponentManager.Ribbon);
 					
 					tab.IsVisible = false;
@@ -62,6 +65,7 @@ namespace C3DTechRibbbon
 			if (AD.ComponentManager.Ribbon != null)
 			{
 				AD.ComponentManager.ItemInitialized -= ComponentManager_ItemInitialized;
+				PM_Mapper.RegisterMappings();
 				var tab = InitializeCustomRibbonTabs.InitializeRibbon(AD.ComponentManager.Ribbon);
 				tab.IsVisible = false;
 				tab.IsVisible = true;

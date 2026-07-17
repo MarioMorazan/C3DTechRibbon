@@ -10,6 +10,12 @@
     <Compile Update="Views\Dialogs\NewNameDialog.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Views\Managers\BLANK.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Managers\LayerManagerControl.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Views\MyRibbonPanel.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
