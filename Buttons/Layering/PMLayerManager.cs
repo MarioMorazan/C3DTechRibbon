@@ -56,7 +56,7 @@ namespace C3DTechRibbon.Buttons.Layering
 		[CommandMethod(nameof(Launch))]
 		public void Launch()
 		{
-			LayerManagerPalette.Show();
+			LoaderLayerManager.Load();
 		}
 	}
 }

@@ -26,7 +26,7 @@ namespace C3DTechRibbbon
 				}
 				else
 				{
-					PM_Mapper.RegisterMappings();
+					CADMapper.RegisterMappings();
 					var tab=InitializeCustomRibbonTabs.InitializeRibbon(AD.ComponentManager.Ribbon);
 					
 					tab.IsVisible = false;
@@ -65,7 +65,7 @@ namespace C3DTechRibbbon
 			if (AD.ComponentManager.Ribbon != null)
 			{
 				AD.ComponentManager.ItemInitialized -= ComponentManager_ItemInitialized;
-				PM_Mapper.RegisterMappings();
+				CADMapper.RegisterMappings();
 				var tab = InitializeCustomRibbonTabs.InitializeRibbon(AD.ComponentManager.Ribbon);
 				tab.IsVisible = false;
 				tab.IsVisible = true;

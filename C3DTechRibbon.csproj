@@ -40,10 +40,17 @@
 		  <HintPath>..\..\..\..\..\..\Program Files\Autodesk\AutoCAD 2026\C3D\AeccDbMgd.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
+		<Reference Include="AeccPressurePipesMgd">
+		  <HintPath>..\..\..\..\..\..\Program Files\Autodesk\AutoCAD 2026\C3D\AeccPressurePipesMgd.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
 	</ItemGroup>
 	<ItemGroup>
 	  <Resource Include="Resources\Import_16x16.png" />
 	  <Resource Include="Resources\Import_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Helpers\" />
 	</ItemGroup>
 
 </Project>

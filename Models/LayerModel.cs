@@ -2,14 +2,19 @@
 using Autodesk.AutoCAD.Colors;
 using Autodesk.AutoCAD.GraphicsSystem;
 using Autodesk.Aec.DatabaseServices;
+using Autodesk.AutoCAD.DatabaseServices;
+using C3DTechRibbon.GeneralServices;
 
 namespace C3DTechRibbon.Models
 {
-	public class LayerModel
+	public class LayerModel:ICADModel
 	{
+
 		// AutoCAD DB reference
-		public CAD.ObjectId ObjectId { get; set; }
-		public CAD.ObjectId OwnerId { get; set; }
+	
+
+		public CAD.ObjectId Id { get; init; }
+		public CAD.ObjectId OwnerId { get; init; }
 
 		// Core properties
 		public string Name { get; set; }  = string.Empty;
@@ -36,6 +41,7 @@ namespace C3DTechRibbon.Models
 
 		// Metadata
 		public string Description { get; set; }=string.Empty;
+		public string TypeName => "LayerTableRecord";
 	}
 
 }

@@ -6,7 +6,7 @@ using C3DTechRibbon.Services;
 
 namespace C3DTechRibbon.GeneralServices
 {
-	public static class PM_Mapper
+	public class CADMapper
 	{
 		private static readonly Dictionary<(Type Source, Type Target), Delegate> _mappings
 			= new Dictionary<(Type, Type), Delegate>();
@@ -16,7 +16,7 @@ namespace C3DTechRibbon.GeneralServices
 			_mappings[(typeof(TSource), typeof(TTarget))] = mapAction;
 		}
 
-		public static void Map<TSource, TTarget>(TSource source, TTarget target)
+		public void Map<TSource, TTarget>(TSource source, TTarget target)
 		{
 			if (_mappings.TryGetValue((typeof(TSource), typeof(TTarget)), out var del))
 			{
@@ -28,13 +28,7 @@ namespace C3DTechRibbon.GeneralServices
 				$"No mapper registered for {typeof(TSource).Name} → {typeof(TTarget).Name}");
 		}
 
-		public static TTarget Map<TSource, TTarget>(TSource source)
-			where TTarget : new()
-		{
-			var target = new TTarget();
-			Map(source, target);
-			return target;
-		}
+		
 
 		// ---------------------------------------------------------
 		// ⭐ This is the method you call once at startup
@@ -43,9 +37,6 @@ namespace C3DTechRibbon.GeneralServices
 		{
 			Register<CAD.LayerTableRecord, LayerModel>((ltr, model) =>
 			{
-				// Identity
-				model.ObjectId = ltr.ObjectId;
-				model.OwnerId = ltr.OwnerId;
 
 				// Core properties
 				model.Name = ltr.Name;
@@ -95,7 +86,7 @@ namespace C3DTechRibbon.GeneralServices
 				ltr.Transparency = model.Transparency;
 				ltr.ViewportVisibilityDefault = model.ViewportVisibilityDefault;
 
-				// Linetype (resolve name → ObjectId)
+				// Linetype (resolve name → Id)
 				var db = ltr.Database;
 				using (var tr = db.TransactionManager.StartOpenCloseTransaction())
 				{
@@ -128,8 +119,6 @@ namespace C3DTechRibbon.GeneralServices
 
 			Register<LayerModel, LayerModel>((source, target) =>
 			{
-				target.ObjectId = source.ObjectId;
-				target.OwnerId = source.OwnerId;
 
 				target.Name = source.Name;
 				target.IsOn = source.IsOn;

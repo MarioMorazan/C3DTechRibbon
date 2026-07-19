@@ -1,6 +1,7 @@
 ﻿using Autodesk.AutoCAD.Colors;
 using Autodesk.AutoCAD.DatabaseServices;
 using C3DTechRibbon.Models;
+using C3DTechRibbon.Services;
 using C3DTechRibbon.ViewModels;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,15 +15,11 @@ namespace C3DTechRibbon.Views.Managers
 {
 	public partial class LayerManagerControl : UserControl
 	{
-		public LayerManagerViewModel ViewModel { get; set; }
 
 		public LayerManagerControl()
 		{
 			InitializeComponent();
 
-			// ViewModel
-			ViewModel = new LayerManagerViewModel();
-			DataContext = ViewModel;
 		}
 
 		// ---------------------------------------------------------
@@ -63,7 +60,7 @@ namespace C3DTechRibbon.Views.Managers
 				Description = string.Empty
 			};
 
-			ViewModel.Layers.Add(newLayer);
+			
 
 			MessageBox.Show("Add Layer clicked. Implement AutoCAD layer creation here.");
 		}
@@ -89,7 +86,7 @@ namespace C3DTechRibbon.Views.Managers
 					Description = selected.Description
 				};
 
-				ViewModel.Layers.Add(copy);
+				
 
 				MessageBox.Show("Copy Layer clicked. Implement layer duplication in AutoCAD here.");
 			}
@@ -106,7 +103,7 @@ namespace C3DTechRibbon.Views.Managers
 		{
 			if (LayerGrid.SelectedItem is LayerModel selected)
 			{
-				ViewModel.Layers.Remove(selected);
+				
 				MessageBox.Show("Remove Layer clicked. Implement AutoCAD layer deletion here.");
 			}
 			else
@@ -155,7 +152,7 @@ namespace C3DTechRibbon.Views.Managers
 			{
 				// Add at root if nothing selected
 				var newGroup = new LayerGroupModel { Name = "New Group" };
-				ViewModel.Groups.Add(newGroup);
+				
 			}
 		}
 
@@ -183,23 +180,7 @@ namespace C3DTechRibbon.Views.Managers
 		// ---------------------------------------------------------
 		private void Group_Delete_Click(object sender, RoutedEventArgs e)
 		{
-			if (LayerGroupsTree.SelectedItem is LayerGroupModel group)
-			{
-				var parent = FindParentGroup(ViewModel.Groups, group);
-
-				if (parent != null)
-				{
-					parent.Children.Remove(group);
-				}
-				else
-				{
-					ViewModel.Groups.Remove(group);
-				}
-			}
-			else
-			{
-				MessageBox.Show("Select a group first.");
-			}
+			
 		}
 
 		// ---------------------------------------------------------

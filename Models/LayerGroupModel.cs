@@ -1,7 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 
-namespace C3DTechRibbon.ViewModels
+namespace C3DTechRibbon.Models
 {
 	public class LayerGroupModel: INotifyPropertyChanged
 	{
