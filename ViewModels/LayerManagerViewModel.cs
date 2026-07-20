@@ -26,16 +26,29 @@ namespace C3DTechRibbon.ViewModels
 			switch (e.Change)
 			{
 				case Services.Eventing.ChangeType.Appended:
-			
+					if (e.Model is LayerModel lyr && !Layers.Any(lyrs=>lyrs.Model.Id.Equals(e.Model.Id)))
+					{
+						var vm = new LayerViewModel(lyr);
+						Layers.Add(vm);
+					}
+
+
+						break;
 					
-					break;
 				case Services.Eventing.ChangeType.Modified:
-					
-					
-					break;
+					var obj = Layers.FirstOrDefault(lyr => lyr.ObjectId.Equals(e.Model.Id));
+					if (obj is not null)
+					{
+						obj.Refresh();
+					}
+
+						break;
 				case Services.Eventing.ChangeType.Removed:
-					
-					
+
+					var obj2 = Layers.FirstOrDefault(lyr => lyr.ObjectId.Equals(e.Model.Id));
+					if(obj2 is not null)
+					Layers.Remove(obj2);
+
 					break;
 				default:
 					break;
@@ -66,6 +79,10 @@ namespace C3DTechRibbon.ViewModels
 
 		public ObservableCollection<LayerViewModel> Groups { get; set; }
 			= new ObservableCollection<LayerViewModel>();
+		
+		
+		public bool IsInitialized { get; set; } = false;
+
 
 		// Filtering logic
 		private ObservableCollection<LayerViewModel> _allLayers

@@ -3,6 +3,7 @@ using CAD=Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.GraphicsInterface;
 using C3DTechRibbon.Models;
 using C3DTechRibbon.Services;
+using System.CodeDom;
 
 namespace C3DTechRibbon.GeneralServices
 {
@@ -11,6 +12,12 @@ namespace C3DTechRibbon.GeneralServices
 		private static readonly Dictionary<(Type Source, Type Target), Delegate> _mappings
 			= new Dictionary<(Type, Type), Delegate>();
 
+
+		static CADMapper()
+		{
+			RegisterMappings();
+		}
+
 		public static void Register<TSource, TTarget>(Action<TSource, TTarget> mapAction)
 		{
 			_mappings[(typeof(TSource), typeof(TTarget))] = mapAction;
@@ -18,10 +25,14 @@ namespace C3DTechRibbon.GeneralServices
 
 		public void Map<TSource, TTarget>(TSource source, TTarget target)
 		{
-			if (_mappings.TryGetValue((typeof(TSource), typeof(TTarget)), out var del))
+			if(source is null || target is null) throw new ArgumentNullException("source or target is null");
+			var test = target.GetType();
+			if (_mappings.TryGetValue((source.GetType(), target.GetType()), out var del))
 			{
-				((Action<TSource, TTarget>)del)(source, target);
+				del?.DynamicInvoke(source, target);
+				
 				return;
+						
 			}
 
 			throw new InvalidOperationException(

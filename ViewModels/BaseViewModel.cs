@@ -22,5 +22,10 @@ namespace C3DTechRibbon.ViewModels
 			}
 			return false;
 		}
+
+		public void Refresh()
+		{
+			PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
+		}
 	}
 }

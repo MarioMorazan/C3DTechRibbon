@@ -56,6 +56,7 @@ namespace C3DTechRibbon.ViewModels
 			return HashCode.Combine(Model.Id, Model.Name);
 		}
 
+
 		// -------------------------
 		// ViewModel Properties
 		// -------------------------

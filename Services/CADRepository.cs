@@ -11,7 +11,8 @@ using CAD = Autodesk.AutoCAD.DatabaseServices;
 namespace C3DTechRibbon.Services
 {
 
-	public class CADRepository : ICADRepository,IDisposable
+	public class CADRepository : ICADRepository, IDisposable
+
 	{
 		private CAD.Database _db => Application.DocumentManager.MdiActiveDocument?.Database
 		?? throw new InvalidOperationException("No active AutoCAD document is available.");
@@ -47,28 +48,64 @@ namespace C3DTechRibbon.Services
 		// ------------------------------------------------------------
 		// CAD EVENT RELAY
 		// ------------------------------------------------------------
+
+
+
+		public static readonly HashSet<string> InterestingRx = new()
+{
+    // AutoCAD
+    "AcDbLine",
+	"AcDbPolyline",
+	"AcDbLayerTableRecord",
+	"AcDbBlockReference",
+	"AcDbText",
+	"AcDbMText",
+
+    // Civil 3D
+    "AeccDbAlignment",
+	"AeccDbProfile",
+	"AeccDbTinSurface",
+	"AeccDbCorridor",
+	"AeccDbFeatureLine",
+	"AeccDbCogoPoint",
+	"AeccDbParcel",
+	"AeccDbPipe",
+	"AeccDbStructure",
+	"AeccDbPressurePipe",
+	"AeccDbPressureFitting",
+	"AeccDbPressureAppurtenance",
+};
+
 		private void Db_ObjectModified(object sender, ObjectEventArgs e)
 		{
 			if (_suppressEvents) return;
-			if (sender is not DBObject dbObject) throw new InvalidOperationException($"Not a DBObject {nameof(CADRepository)}");
-			if (!_cache.TryGetValue(dbObject.ObjectId, out ICADModel? model)) throw new InvalidOperationException();
-			Sync(dbObject.Id);
+			var name = e.DBObject.GetRXClass().Name;
+			if (InterestingRx.Contains(name))
+			{
+				DBObject dbObject = e.DBObject;
+				if (!_cache.TryGetValue(dbObject.ObjectId, out ICADModel? model))return;
+				Sync(dbObject);
 
-			ObjectChanged?.Invoke(this, new ModelChangedEventArgs(ChangeType.Modified, model));
+				ObjectChanged?.Invoke(this, new ModelChangedEventArgs(ChangeType.Modified, model));
+			}
+
 		}
 
-		private void Sync(ObjectId id)
+		private void Sync(DBObject dbObject)
 		{
 			// 1. Get the existing instance from cache
-			if (_cache.TryGetValue(id, out var model))
+			if (_cache.TryGetValue(dbObject.Id, out var model))
+			{
+				
+					// 3. Map the fresh DB data onto the existing model instance
+					_mapper.Map(dbObject, model);
+
+		}
+			else
 			{
 				using (var tr = _db.TransactionManager.StartTransaction())
 				{
-					// 2. Open the actual CAD object
-					var dbObj = tr.GetObject(id, OpenMode.ForRead);
-
-					// 3. Map the fresh DB data onto the existing model instance
-					_mapper.Map(dbObj, model);
+					var mdl=Get(dbObject.Id);
 
 					tr.Commit();
 				}
@@ -78,40 +115,43 @@ namespace C3DTechRibbon.Services
 		private void Db_ObjectErased(object sender, ObjectErasedEventArgs e)
 		{
 			if (_suppressEvents) return;
-			if (sender is not DBObject dbObject) throw new InvalidOperationException($"Not a DBObject {nameof(CADRepository)}");
-
-			// 1. Retrieve and hold a local reference to the model before removing it
-			if (_cache.TryGetValue(dbObject.ObjectId, out var model))
+			var name = e.DBObject.GetRXClass().Name;
+			if (InterestingRx.Contains(name))
 			{
+				
+				if(!_cache.TryGetValue(e.DBObject.Id,out var model)) throw new InvalidOperationException();
 				// 2. Remove from cache
-				_cache.Remove(dbObject.ObjectId);
+				_cache.Remove(model.Id);
 
 				// 3. Now you have a safe local reference to pass to the event
 				ObjectChanged?.Invoke(this, new ModelChangedEventArgs(ChangeType.Removed, model));
 			}
 		}
 
+
 		private void Db_ObjectAppended(object sender, ObjectEventArgs e)
 		{
 			if (_suppressEvents) return;
-			if (sender is not DBObject dbObject) throw new InvalidOperationException($"Not a DBObject {nameof(CADRepository)}");
-
-			// Only fetch if not already in cache
-			if (!_cache.TryGetValue(dbObject.ObjectId, out ICADModel? model))
+			var name = e.DBObject.GetRXClass().Name;
+			if (InterestingRx.Contains(name))
 			{
-				model = Get(dbObject.ObjectId);
+				if (_cache.TryGetValue(e.DBObject.Id, out ICADModel? model)) return;
+				model = Get(e.DBObject.Id);
 				if (model is not null)
 				{
 					_cache[model.Id] = model;
 				}
-			}
-
 			// Ensure model is not null before invoking
 			if (model is not null)
 			{
 				ObjectChanged?.Invoke(this, new ModelChangedEventArgs(ChangeType.Appended, model));
 			}
+			}
+
 		}
+
+
+
 
 		// ------------------------------------------------------------
 		// READ
@@ -123,12 +163,14 @@ namespace C3DTechRibbon.Services
 			{
 				return cachedModel;
 			}
-			
+
 			using (var tr = _db.TransactionManager.StartTransaction())
 			{
-			
+
 				var dbObj = tr.GetObject(id, OpenMode.ForRead);
 				var model = _factory.CreateModel(dbObj);
+
+				_mapper.Map(dbObj, model);
 
 				_cache.Add(id, model);
 
@@ -155,6 +197,8 @@ namespace C3DTechRibbon.Services
 					{
 						var dbObj = tr.GetObject(id, OpenMode.ForRead);
 						var model = _factory.CreateModel(dbObj);
+						_mapper.Map(dbObj, model);
+
 						_cache.Add(id, model);
 						results.Add(model);
 					}
@@ -293,6 +337,7 @@ namespace C3DTechRibbon.Services
 
 				// 4. Create the Model and apply configuration
 				model = (TModel)_factory.CreateModel(newObj);
+				_mapper.Map(newObj, model);
 				configure?.Invoke(model);
 
 				// 5. Final sync: Map the configured model properties to the database object

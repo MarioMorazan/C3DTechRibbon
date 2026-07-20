@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("C3DTechRibbon")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0a516abe2f793738652c8f421699089510444ccc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38a62fa03f29432bce4660997dae957270cce20b")]
 [assembly: System.Reflection.AssemblyProductAttribute("C3DTechRibbon")]
 [assembly: System.Reflection.AssemblyTitleAttribute("C3DTechRibbon")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
